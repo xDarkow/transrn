@@ -149,6 +149,218 @@ O rastreamento permite que qualquer pessoa consulte o histórico de movimentaç�
 Abaixo apresentamos o modelo conceitual usando o **Mermaid**.
 
 ```mermaid
+classDiagram
+direction TB
+
+class Pessoa {
+    nome: string
+    endereco: Endereco
+    contato: Contato
+}
+
+class Cliente {
+    tipo_pessoa: TipoPessoa
+    cpf: string
+    cnpj: string
+}
+
+class Funcionario {
+    salario_base: decimal
+    funcao: Funcao
+    localizacao_atual: Localizacao
+}
+
+class Usuario {
+    username: string
+    email: string
+    ativo: boolean
+}
+
+class Funcao {
+    idfuncao: int
+    descricao: string
+}
+
+class Contato {
+    celular: string
+    comercial: string
+    email: string
+}
+
+class Endereco {
+    cep: string
+    bairro: string
+    rua: string
+    numero: string
+    complemento: string
+}
+
+class Cidade {
+    idcidade: int
+    descricao: string
+}
+
+class Zona {
+    idzona: int
+    descricao: string
+}
+
+class Bairro {
+    idbairro: int
+    descricao: string
+}
+
+class Localizacao {
+    cidade: Cidade
+    zona: Zona
+    bairro: Bairro
+}
+
+class TipoPessoa {
+    id: int
+    descricao: string
+}
+
+class StatusObjeto {
+    id: int
+    descricao: string
+}
+
+class StatusEquipe {
+    id: int
+    descricao: string
+}
+
+class StatusPgto {
+    id: int
+    descricao: string
+}
+
+class Objeto {
+    id: string
+    cliente: Pessoa
+    nfe: string
+    altura: float
+    largura: float
+    comprimento: float
+    volume: float
+    peso: float
+    status: StatusObjeto
+    local_coleta: Localizacao
+    complemento_coleta: Endereco
+    local_entrega: Localizacao
+    complemento_entrega: Endereco
+    valor: float
+    destinatario: string
+    quantidade: int
+    pagamento: StatusPgto
+    rastreio: string
+}
+
+class Veiculo {
+    placa: string
+    modelo: string
+    ano: int
+    tipo: TipoVeiculo
+    status: StatusEquipe
+    localizacao_atual: Localizacao
+    altura: float
+    comprimento: float
+    largura: float
+    peso_maximo: float
+    volume: float
+}
+
+class TipoVeiculo {
+    id: int
+    descricao: string
+}
+
+class Coleta {
+    id: string
+    status: string
+    veiculo: Veiculo
+    motorista: Funcionario
+    ajudante: Funcionario
+    objetos: Objeto
+    codigo: string
+    nfe: string
+    endereco: Endereco
+    peso: float
+    volume: float
+    quantidade: int
+}
+
+class Transporte {
+    id: string
+    status: string
+    veiculo: Veiculo
+    motorista: Funcionario
+    ajudante: Funcionario
+    objetos: Objeto
+    origem: Cidade
+    destino: Cidade
+    codigo: string
+    nfe: string
+    peso: float
+    volume: float
+    quantidade: int
+}
+
+class Entrega {
+    id: string
+    status: string
+    veiculo: Veiculo
+    motorista: Funcionario
+    ajudante: Funcionario
+    objetos: Objeto
+    codigo: string
+    endereco: Endereco
+    destinatario: string
+    peso: float
+    volume: float
+    quantidade: int
+}
+
+Pessoa "1" -- "0..1" Cliente : perfil de cliente
+Pessoa "1" -- "0..1" Funcionario : perfil funcional
+Funcionario "1" -- "0..1" Usuario : acesso ao sistema
+Funcionario "*" -- "1" Funcao : exerce
+
+Pessoa "1" -- "0..*" Objeto : envia
+Objeto "*" -- "1" StatusObjeto : possui
+Objeto "*" -- "1" StatusPgto : pagamento
+
+Pessoa "1" -- "1" Contato
+Pessoa "1" -- "1" Endereco
+
+Endereco "*" -- "1" Bairro
+Bairro "*" -- "1" Zona
+Zona "*" -- "1" Cidade
+
+Funcionario "*" -- "0..1" Localizacao : trabalha em
+Veiculo "*" -- "1" TipoVeiculo
+Veiculo "*" -- "1" StatusEquipe
+Veiculo "*" -- "1" Localizacao
+
+Coleta "*" -- "1" Veiculo
+Coleta "*" -- "1" Funcionario : motorista
+Coleta "*" -- "0..1" Funcionario : ajudante
+Coleta "*" -- "1..*" Objeto : coleta
+
+Transporte "*" -- "1" Veiculo
+Transporte "*" -- "1" Funcionario : motorista
+Transporte "*" -- "0..1" Funcionario : ajudante
+Transporte "*" -- "1..*" Objeto : transporta
+Transporte "*" -- "1" Cidade : origem
+Transporte "*" -- "1" Cidade : destino
+
+Entrega "*" -- "1" Veiculo
+Entrega "*" -- "1" Funcionario : motorista
+Entrega "*" -- "0..1" Funcionario : ajudante
+Entrega "*" -- "1..*" Objeto : entrega
+
+Cliente "*" -- "1" TipoPessoa
 
 ```
 
