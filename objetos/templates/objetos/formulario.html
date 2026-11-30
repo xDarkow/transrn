@@ -1,0 +1,297 @@
+{% load static %}
+
+<div class="card mb-4">
+
+    			<div class="card-header bg-white">
+        			<h5 class="mb-0">Dados do cliente</h5>
+    			</div>
+
+    			<div class="card-body">
+
+        			<div class="row">
+
+				    <div class="col-md-3 mb-3">
+					<label class="form-label">
+					    {{ form.tipo_pessoa.label }}
+					</label>
+					{{ form.tipo_pessoa }}
+				    </div>
+
+				    <div class="col-md-4 mb-3">
+					<label class="form-label">
+					    {{ form.documento.label }}
+					</label>
+					{{ form.documento }}
+				    </div>
+
+				    <div class="col-md-5 mb-3">
+					<label class="form-label">
+					    {{ form.nome_cliente.label }}
+					</label>
+					{{ form.nome_cliente }}
+				    </div>
+
+				    <div class="col-md-6 mb-3">
+					<label class="form-label">
+					    {{ form.email_cliente.label }}
+					</label>
+					{{ form.email_cliente }}
+				    </div>
+
+				</div>
+
+		    	</div>	
+		</div>
+   
+		<!-- Informações do objeto -->
+		<div class="card mb-4">
+
+		    <div class="card-header bg-white">
+			<h5 class="mb-0">Informações do objeto</h5>
+		    </div>
+
+		    <div class="card-body">
+
+			<div class="row">
+
+			    <div class="col-md-4 mb-3">
+				<label class="form-label">
+				    {{ form.peso.label }}
+				</label>
+				{{ form.peso }}
+			    </div>
+
+			    <div class="col-md-4 mb-3">
+				<label class="form-label">
+				    {{ form.altura.label }}
+				</label>
+				{{ form.altura }}
+			    </div>
+
+			    <div class="col-md-4 mb-3">
+				<label class="form-label">
+				    {{ form.largura.label }}
+				</label>
+				{{ form.largura }}
+			    </div>
+
+			    <div class="col-md-4 mb-3">
+				<label class="form-label">
+				    {{ form.comprimento.label }}
+				</label>
+				{{ form.comprimento }}
+			    </div>
+
+			    <div class="col-md-4 mb-3">
+				<label class="form-label">
+				    {{ form.quantidade.label }}
+				</label>
+				{{ form.quantidade }}
+			    </div>
+
+			</div>
+
+		    </div>
+		</div>
+
+		<!-- Endereço de coleta -->
+		<div class="card mb-4">
+
+		    <div class="card-header bg-white">
+			<h5 class="mb-0">Endereço de coleta</h5>
+		    </div>
+
+		    <div class="card-body">
+
+			<div class="row">
+
+			    <div class="col-md-8 mb-3">
+				<label class="form-label">
+				    {{ form.rua_coleta.label }}
+				</label>
+				{{ form.rua_coleta }}
+			    </div>
+
+			    <div class="col-md-4 mb-3">
+				<label class="form-label">
+				    {{ form.numero_coleta.label }}
+				</label>
+				{{ form.numero_coleta }}
+			    </div>
+
+			    <div class="col-md-6 mb-3">
+				<label class="form-label">
+				    {{ form.complemento_coleta.label }}
+				</label>
+				{{ form.complemento_coleta }}
+			    </div>
+
+			    <div class="col-md-3 mb-3">
+				<label class="form-label">
+				    {{ form.cep_coleta.label }}
+				</label>
+				{{ form.cep_coleta }}
+			    </div>
+
+			    <div class="col-md-3 mb-3">
+				<label class="form-label">
+				    {{ form.bairro_coleta.label }}
+				</label>
+				{{ form.bairro_coleta }}
+			    </div>
+
+			    <div class="col-md-6 mb-3">
+				<label class="form-label">
+				    {{ form.cidade_coleta.label }}
+				</label>
+			    {{ form.cidade_coleta }}
+			    </div>
+
+			</div>
+
+		    </div>
+		</div>
+
+		<!-- Endereço de entrega -->
+		<div class="card mb-4">
+
+		    <div class="card-header bg-white">
+			<h5 class="mb-0">Endereço de entrega</h5>
+		    </div>
+
+		    <div class="card-body">
+
+			<div class="row">
+
+			    <div class="col-md-8 mb-3">
+				<label class="form-label">
+				    {{ form.rua_entrega.label }}
+				</label>
+				{{ form.rua_entrega }}
+			    </div>
+
+			    <div class="col-md-4 mb-3">
+				<label class="form-label">
+				    {{ form.numero_entrega.label }}
+				</label>
+				{{ form.numero_entrega }}
+			    </div>
+
+			    <div class="col-md-6 mb-3">
+				<label class="form-label">
+				    {{ form.complemento_entrega.label }}
+				</label>
+				{{ form.complemento_entrega }}
+			    </div>
+
+			    <div class="col-md-3 mb-3">
+				<label class="form-label">
+				    {{ form.cep_entrega.label }}
+				</label>
+				{{ form.cep_entrega }}
+			    </div>
+
+			    <div class="col-md-3 mb-3">
+				<label class="form-label">
+				    {{ form.bairro_entrega.label }}
+				</label>
+			    {{ form.bairro_entrega }}
+			    </div>
+
+			    <div class="col-md-6 mb-3">
+				<label class="form-label">
+				    {{ form.cidade_entrega.label }}
+				</label>
+			    {{ form.cidade_entrega }}
+			    </div>
+
+			</div>
+
+		    </div>
+		</div>
+
+		<!-- Destinatário -->
+		<div class="card mb-4">
+		    <div class="card-header bg-white">
+			<h5 class="mb-0">Destinatário</h5>
+		    </div>
+
+		    <div class="card-body">
+			<div class="row">
+			    <div class="col-md-8 mb-3">
+				<label class="form-label">
+				    {{ form.destinatario.label }}
+				</label>
+				{{ form.destinatario }}
+			    </div>
+
+			    <div class="col-md-4 mb-3">
+				<label class="form-label">
+				    {{ form.telefone_destinatario.label }}
+				</label>
+				{{ form.telefone_destinatario }}
+			    </div>
+			</div>
+		    </div>
+		</div>
+
+<!-- Resumo do frete -->
+<div class="card mb-4">
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Resumo do frete</h5>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <label class="text-muted">Volume real</label>
+                <h5 id="volume_real">0,00 m³</h5>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="text-muted">Volume tarifado</label>
+                <h5 id="volume_tarifado">0 m³</h5>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="text-muted">Peso total</label>
+                <h5 id="peso_total">0,00 kg</h5>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="text-muted">Densidade da carga</label>
+                <h5 id="densidade">0,00 kg/m³</h5>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="d-flex justify-content-between mb-2">
+            <span>Valor da rota</span>
+            <strong id="valor_rota">R$ 0,00</strong>
+        </div>
+
+        <div class="d-flex justify-content-between mb-2">
+            <span id="descricao_adicional">Adicional de peso</span>
+            <strong id="valor_adicional">R$ 0,00</strong>
+        </div>
+
+        <div class="d-flex justify-content-between mb-2">
+            <span>Coleta e entrega</span>
+            <strong>R$ 20,00</strong>
+        </div>
+
+        <hr>
+
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Valor total do frete</h5>
+            <h3 class="text-success mb-0" id="frete_total">
+                R$ 0,00
+            </h3>
+        </div>
+
+    </div>
+</div>
+
+<script src="{% static 'objetos/js/formulario.js' %}" defer></script>
