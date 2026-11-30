@@ -33,3 +33,79 @@ As tecnologias escolhidas para o desenvolvimento do projeto são:
 - **Instituição:** Universidade Federal do Rio Grande do Norte (UFRN).
 - **Curso:** Bacharelado em Sistemas de Informação.
 - **Disciplina:** Engenharia de Software.
+
+## Instalação e execução
+
+### Pré-requisitos
+
+- Python 3.13
+- Git
+- pip
+- venv
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/xDarkow/transrn.git
+cd transrn
+```
+
+### 2. Criar o ambiente virtual
+
+```bash
+python3 -m venv .venv
+```
+
+Ativar no Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Ativar no Windows (PowerShell):
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Instalar as dependências
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configurar as variáveis de ambiente
+
+Crie um arquivo `.env` na raiz do projeto, utilizando o arquivo `.env.example` como referência.
+
+Gere uma chave secreta com o comando:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Insira a chave gerada no arquivo `.env`:
+
+```dotenv
+SECRET_KEY='sua_chave_gerada'
+```
+
+### 5. Configurar o banco de dados
+
+```bash
+python manage.py migrate
+```
+
+O banco de dados SQLite será criado automaticamente.
+
+### 6. Executar a aplicação
+
+```bash
+python manage.py runserver
+```
+
+Acesse a aplicação pelo navegador:
+
+http://127.0.0.1:8000/
+
+Para encerrar o servidor, pressione `Ctrl + C` no terminal.
