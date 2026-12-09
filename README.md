@@ -10,6 +10,82 @@ Esse projeto de software consiste no desenvolvimento de um sistema web para gere
 
 A aplicação tem como finalidade auxiliar na gestão das operações da transportadora, abrangendo o gerenciamento de clientes, funcionários, encomendas e veículos, além do controle de coleta, transporte entre unidades e entrega de objetos. O sistema também prevê recursos para cálculo de frete e rastreamento de encomendas.
 
+## Funcionalidades implementadas
+
+A versão atual do sistema contempla as funcionalidades desenvolvidas até a Sprint 04, concentrando-se no gerenciamento de clientes, no gerenciamento de postagens e no cálculo de frete.
+
+### Gerenciamento de clientes
+
+- Cadastro de clientes Pessoa Física e Pessoa Jurídica.
+- Validação e formatação de CPF e CNPJ.
+- Pesquisa de clientes por nome ou CPF/CNPJ.
+- Consulta dos dados cadastrais do cliente.
+- Edição dos dados cadastrais, mantendo o CPF/CNPJ e o tipo de pessoa inalterados.
+- Exclusão lógica de clientes, preservando seus registros no banco de dados.
+- Consulta das postagens ativas associadas ao cliente.
+
+### Gerenciamento de postagens
+
+- Cadastro de postagens vinculadas a clientes previamente cadastrados.
+- Registro das características físicas dos objetos, incluindo peso, dimensões e quantidade de pacotes.
+- Registro dos endereços de coleta e entrega.
+- Registro dos dados do destinatário.
+- Pesquisa de postagens pelo identificador do pedido.
+- Consulta detalhada dos dados da postagem e do cliente associado.
+- Identificação da situação cadastral do cliente (ativo ou inativo).
+- Edição de postagens vinculadas a clientes ativos.
+- Exclusão lógica de postagens, preservando seus registros no banco de dados.
+- Cálculo automático do valor do frete.
+
+### Regras de negócio
+
+- As operações de transporte estão restritas às cidades de Natal, Mossoró e Caicó.
+- Cada postagem está vinculada a um único cliente, que pode possuir diversas postagens.
+- Apenas clientes ativos podem receber novas postagens.
+- A exclusão lógica de um cliente não implica a exclusão de suas postagens.
+- As postagens ativas de clientes inativos permanecem disponíveis para consulta e exclusão, mas não podem ser editadas.
+- Clientes inativos não são apresentados nos resultados de pesquisa de clientes.
+- Postagens inativas não são apresentadas nos resultados de pesquisa nem na listagem de postagens do cliente.
+
+## Cálculo do frete
+
+O valor do frete é calculado considerando o volume tarifado, a rota de transporte, a densidade tarifária da carga e a taxa fixa de coleta e entrega.
+
+### Tarifas de transporte
+
+| Tipo de transporte | Tarifa |
+|---|---:|
+| Coleta e entrega na mesma cidade | R$ 10,00/m³ |
+| Coleta e entrega em cidades diferentes | R$ 50,00/m³ |
+
+O volume total da carga é calculado a partir das dimensões dos objetos e da quantidade de pacotes. O volume tarifado corresponde ao volume total arredondado para cima, considerando o mínimo de 1 m³.
+
+### Adicional por densidade tarifária
+
+A densidade tarifária é calculada dividindo o peso total da carga pelo volume tarifado.
+
+| Densidade tarifária | Adicional sobre o valor do transporte |
+|---|---:|
+| Até 50 kg/m³ | 0% |
+| Acima de 50 até 80 kg/m³ | 20% |
+| Acima de 80 kg/m³ | 50% |
+
+Além do valor do transporte e do eventual adicional por densidade tarifária, é aplicada uma taxa fixa de R$ 20,00 por postagem, referente aos serviços de coleta e entrega.
+
+O cálculo é realizado dinamicamente na interface e validado pelo cálculo executado no back-end, responsável por determinar o valor do frete armazenado no banco de dados.
+
+## Limitações da versão atual
+
+O sistema encontra-se em desenvolvimento e possui caráter acadêmico, sendo um protótipo funcional das operações da transportadora.
+
+As seguintes funcionalidades ainda não foram implementadas:
+
+- Autenticação e controle de acesso de usuários.
+- Gerenciamento de funcionários e veículos.
+- Gerenciamento das operações de transporte entre unidades.
+- Rastreamento de encomendas.
+- Reativação de clientes e postagens excluídos logicamente.
+
 ## Tecnologias utilizadas
 
 As tecnologias escolhidas para o desenvolvimento do projeto são:
