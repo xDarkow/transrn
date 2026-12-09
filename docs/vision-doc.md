@@ -55,8 +55,8 @@ Um cliente representa a pessoa que solicita os serviços de postagem e entrega d
 |---|---|---|
 | RF02.01 – Inserir Cliente | Insere um novo cliente informando seus dados cadastrais e documentos. | Atendente |
 | RF02.02 – Listar Clientes | Realiza a consulta de clientes utilizando informações como CPF/CNPJ ou nome. | Atendente, Gerente Master |
-| RF02.03 – Atualizar Cliente | Atualiza os dados cadastrais de um cliente, exceto nome e CPF/CNPJ. | Atendente, Gerente Master |
-| RF02.04 – Excluir Cliente | Exclui um cliente mediante confirmação por CPF/CNPJ, desde que não possua encomendas em aberto. | Gerente Master |
+| RF02.03 – Atualizar Cliente | Atualiza os dados cadastrais de um cliente, exceto tipo de pessoa e CPF/CNPJ. | Atendente, Gerente Master |
+| RF02.04 – Excluir Cliente | Exclui um cliente mediante confirmação, desde que não possua encomendas em aberto. | Gerente Master |
 
 ---
 
@@ -386,6 +386,14 @@ RNF003 - Log e histórico de acesso e funções | Deve manter um log de todos os
 | 11/11/2026 | Atraso na implementação das funcionalidades planejadas para as Sprints. | Alta | Scrum Master | Aberto | Acompanhar o andamento das atividades, revisar as estimativas e ajustar o planejamento conforme a capacidade da equipe. |
 | 11/11/2026 | Perda de código ou conflitos durante a integração das alterações realizadas pelos integrantes. | Média | Equipe de desenvolvimento | Aberto | Utilizar o Git de maneira padronizada, realizar commits frequentes e utilizar branches e pull requests para integrar as alterações. |
 | 11/11/2026 | Dificuldade na implementação das regras de negócio relacionadas às operações logísticas. | Alta | Equipe de desenvolvimento | Aberto | Documentar as regras de negócio, definir critérios de aceitação e realizar testes com diferentes cenários de operação. |
+
+## Escopo do Protótipo
+
+O protótipo desenvolvido durante a disciplina de Engenharia de Software contempla parte das funcionalidades previstas neste Documento de Visão, concentrando-se no gerenciamento de clientes, no gerenciamento de objetos e no cálculo de frete.
+
+Em decorrência da delimitação do escopo de desenvolvimento, algumas regras de negócio foram simplificadas. O sistema utiliza a exclusão lógica de clientes e objetos, preservando seus registros no banco de dados. A exclusão de um cliente não implica a exclusão dos objetos associados a ele.
+
+As funcionalidades relacionadas ao controle de acesso, gerenciamento de pagamentos, acompanhamento dos status das encomendas, rastreamento e gerenciamento das operações logísticas permanecem previstas no escopo geral do projeto, mas não fazem parte do incremento desenvolvido até a Sprint 04.
 
 ### Referências
 
