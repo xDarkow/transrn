@@ -2,34 +2,15 @@ from django.db import models
 from django.core.validators import MinValueValidator, RegexValidator
 from decimal import Decimal
 from math import ceil
+from clientes.models import Cliente
 
 class Objeto(models.Model):
 
     # --- Dados do cliente ---
-    TIPO_PESSOA_CHOICES = [
-        ('PF', 'Pessoa Física'),
-        ('PJ', 'Pessoa Jurídica'),
-    ]
-
-    tipo_pessoa = models.CharField(
-        max_length=2,
-        choices=TIPO_PESSOA_CHOICES,
-        verbose_name='Tipo de pessoa'
-    )
-
-    documento = models.CharField(
-        max_length=18,
-        verbose_name='CPF/CNPJ'
-    )
-
-    nome_cliente = models.CharField(
-        max_length=150,
-        verbose_name='Nome do cliente'
-    )
-
-    email_cliente = models.EmailField(
-        blank=True,
-        verbose_name='E-mail'
+    cliente = models.ForeignKey(
+        Cliente,
+        on_delete=models.PROTECT,
+        related_name='objetos'
     )
 
     # --- Informações do objeto ---
@@ -114,6 +95,9 @@ class Objeto(models.Model):
         default=0.00
     )
 
+    # --- Status ---
+    ativo = models.BooleanField(default=True)
+
     # --- Datas ---
     data_criacao = models.DateTimeField(auto_now_add=True)
     data_atualizacao = models.DateTimeField(auto_now=True)
@@ -132,7 +116,7 @@ class Objeto(models.Model):
 
         # Calcular o peso total e a densidade
         peso_total = self.peso * self.quantidade
-        densidade = peso_total / volume_total
+        densidade = peso_total / volume_tarifado
 
         # Definir a tarifa da rota
         if self.cidade_coleta == self.cidade_entrega:
@@ -160,4 +144,4 @@ class Objeto(models.Model):
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.nome_cliente} - Objeto {self.id}"
+        return f"{self.cliente.nome} - Objeto {self.id}"

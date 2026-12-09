@@ -1,0 +1,35 @@
+{% load static %}
+
+<div class="card mb-3">
+    <div class="card-header">
+        Dados do cliente
+    </div>
+
+    <div class="card-body">
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Tipo de pessoa</label>
+                {{ form.tipo_pessoa }}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">CPF/CNPJ</label>
+                {{ form.documento }}
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label">Nome do cliente</label>
+                {{ form.nome }}
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label">E-mail</label>
+                {{ form.email }}
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'clientes/js/formulario.js' %}" defer></script>

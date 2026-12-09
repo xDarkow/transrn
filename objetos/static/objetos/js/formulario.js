@@ -1,22 +1,3 @@
-function mascaraCPF(valor) {
-    return valor
-        .replace(/\D/g, '')
-        .slice(0, 11)
-        .replace(/(\d{3})(\d)/, '$1.$2')
-        .replace(/(\d{3})(\d)/, '$1.$2')
-        .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
-}
-
-function mascaraCNPJ(valor) {
-    return valor
-        .replace(/\D/g, '')
-        .slice(0, 14)
-        .replace(/(\d{2})(\d)/, '$1.$2')
-        .replace(/(\d{3})(\d)/, '$1.$2')
-        .replace(/(\d{3})(\d)/, '$1/$2')
-        .replace(/(\d{4})(\d)/, '$1-$2');
-}
-
 function mascaraCEP(valor) {
     return valor
         .replace(/\D/g, '')
@@ -40,28 +21,9 @@ function mascaraTelefone(valor) {
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    const tipoPessoa = document.getElementById('id_tipo_pessoa');
-    const documento = document.getElementById('id_documento');
     const cepColeta = document.getElementById('id_cep_coleta');
     const cepEntrega = document.getElementById('id_cep_entrega');
     const telefone = document.getElementById('id_telefone_destinatario');
-
-    function atualizarDocumento() {
-        if (tipoPessoa.value === 'PF') {
-            documento.value = mascaraCPF(documento.value);
-            documento.placeholder = '000.000.000-00';
-        } else if (tipoPessoa.value === 'PJ') {
-            documento.value = mascaraCNPJ(documento.value);
-            documento.placeholder = '00.000.000/0000-00';
-        }
-    }
-
-    tipoPessoa.addEventListener('change', function () {
-        documento.value = '';
-        atualizarDocumento();
-    });
-
-    documento.addEventListener('input', atualizarDocumento);
 
     cepColeta.addEventListener('input', function () {
         this.value = mascaraCEP(this.value);
@@ -75,7 +37,6 @@ document.addEventListener('DOMContentLoaded', function () {
         this.value = mascaraTelefone(this.value);
     });
 
-    atualizarDocumento();
     cepColeta.value = mascaraCEP(cepColeta.value);
     cepEntrega.value = mascaraCEP(cepEntrega.value);
     telefone.value = mascaraTelefone(telefone.value);
@@ -136,7 +97,7 @@ function atualizarFrete() {
 
     // Calcular o peso e a densidade
     const pesoTotal = peso * quantidade;
-    const densidade = pesoTotal / volumeReal;
+    const densidade = pesoTotal / volumeTarifado;
 
     // Definir a tarifa da rota
     const tarifa = coleta === entrega ? 10 : 50;

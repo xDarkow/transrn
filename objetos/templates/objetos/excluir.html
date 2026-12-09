@@ -25,14 +25,16 @@
             </p>
 
             <p class="text-muted">
-                Cliente: {{ objeto.nome_cliente }}<br>
+                Cliente: {{ cliente.nome }}<br>
 		Origem: {{ objeto.cidade_coleta }}<br>
 		Destino: {{ objeto.cidade_entrega }}
             </p>
 
-            <p class="text-danger">
-                Esta ação não poderá ser desfeita.
-            </p>
+            <div class="alert alert-warning">
+                A postagem será desativada no sistema e não aparecerá
+                mais nas pesquisas ou na listagem de postagens do cliente.
+                Seus dados serão preservados no banco de dados.
+            </div>
 
             <form method="post">
 
@@ -44,8 +46,8 @@
                         Confirmar Exclusão
                     </button>
 
-                    <a href="{% url 'index' %}"
-                       class="btn btn-outline-secondary">
+                    <a href="{% url 'dados_objeto' objeto.pk %}"
+                    class="btn btn-secondary">
                         Cancelar
                     </a>
 
