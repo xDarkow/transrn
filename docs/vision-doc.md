@@ -238,7 +238,7 @@ class StatusPgto {
 
 class Objeto {
     id: string
-    cliente: Pessoa
+    cliente: Cliente
     nfe: string
     altura: float
     largura: float
@@ -327,7 +327,7 @@ Pessoa "1" -- "0..1" Funcionario : perfil funcional
 Funcionario "1" -- "0..1" Usuario : acesso ao sistema
 Funcionario "*" -- "1" Funcao : exerce
 
-Pessoa "1" -- "0..*" Objeto : envia
+Cliente "1" -- "0..*" Objeto : envia
 Objeto "*" -- "1" StatusObjeto : possui
 Objeto "*" -- "1" StatusPgto : pagamento
 
@@ -394,6 +394,69 @@ O protótipo desenvolvido durante a disciplina de Engenharia de Software contemp
 Em decorrência da delimitação do escopo de desenvolvimento, algumas regras de negócio foram simplificadas. O sistema utiliza a exclusão lógica de clientes e objetos, preservando seus registros no banco de dados. A exclusão de um cliente não implica a exclusão dos objetos associados a ele.
 
 As funcionalidades relacionadas ao controle de acesso, gerenciamento de pagamentos, acompanhamento dos status das encomendas, rastreamento e gerenciamento das operações logísticas permanecem previstas no escopo geral do projeto, mas não fazem parte do incremento desenvolvido até a Sprint 04.
+
+### Diagrama Entidade-Relacionamento do Protótipo
+
+O modelo Entidade-Relacionamento do protótipo representa a estrutura de dados implementada utilizando o ORM do Django e o banco de dados SQLite.
+
+As tabelas `clientes_cliente` e `objetos_objeto` são responsáveis pelo armazenamento dos dados cadastrais dos clientes e das informações relacionadas às postagens, respectivamente.
+
+```mermaid
+erDiagram
+    clientes_cliente ||--o{ objetos_objeto : possui
+
+    clientes_cliente {
+        integer id PK
+        varchar(2) tipo_pessoa
+        varchar(18) documento UK
+        varchar(200) nome
+        varchar(254) email
+        boolean ativo
+        datetime data_criacao
+        datetime data_atualizacao
+    }
+
+    objetos_objeto {
+        integer id PK
+        integer cliente_id FK
+        decimal(8,2) peso
+        decimal(8,2) altura
+        decimal(8,2) largura
+        decimal(8,2) comprimento
+        integer quantidade
+        varchar(150) rua_coleta
+        varchar(20) numero_coleta
+        varchar(100) complemento_coleta
+        varchar(9) cep_coleta
+        varchar(100) cidade_coleta
+        varchar(100) bairro_coleta
+        varchar(150) rua_entrega
+        varchar(20) numero_entrega
+        varchar(100) complemento_entrega
+        varchar(9) cep_entrega
+        varchar(100) cidade_entrega
+        varchar(100) bairro_entrega
+        varchar(150) destinatario
+        varchar(20) telefone_destinatario
+        decimal(10,2) valor_frete
+        boolean ativo
+        datetime data_criacao
+        datetime data_atualizacao
+    }
+```
+
+#### Chaves e Relacionamentos
+
+- **PK (Primary Key):** identifica de maneira única cada registro de uma tabela.
+- **FK (Foreign Key):** estabelece o relacionamento entre as tabelas, associando cada objeto a um cliente.
+- **UK (Unique Key):** garante a unicidade do documento de identificação do cliente, impedindo o cadastro de registros com o mesmo CPF ou CNPJ.
+
+O relacionamento entre as tabelas possui cardinalidade de um para muitos (1:N), permitindo que um cliente possua nenhuma ou várias postagens, enquanto cada postagem deve estar associada a um único cliente.
+
+Os campos `ativo` permitem controlar a exclusão lógica dos registros, enquanto os campos `data_criacao` e `data_atualizacao` armazenam informações temporais relacionadas à criação e à atualização dos registros.
+
+Os tipos e tamanhos apresentados no diagrama correspondem à definição dos campos nos modelos do Django. Algumas restrições de domínio são verificadas pela aplicação, considerando as particularidades do banco de dados SQLite.
+
 
 ### Referências
 
