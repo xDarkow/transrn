@@ -100,7 +100,7 @@ class StatusPgto {
 
 class Objeto {
     id: string
-    cliente: Pessoa
+    cliente: Cliente
     nfe: string
     altura: float
     largura: float
@@ -189,7 +189,7 @@ Pessoa "1" -- "0..1" Funcionario : perfil funcional
 Funcionario "1" -- "0..1" Usuario : acesso ao sistema
 Funcionario "*" -- "1" Funcao : exerce
 
-Pessoa "1" -- "0..*" Objeto : envia
+Cliente "1" -- "0..*" Objeto : envia
 Objeto "*" -- "1" StatusObjeto : possui
 Objeto "*" -- "1" StatusPgto : pagamento
 
@@ -259,7 +259,211 @@ O modelo de dados deverá refletir a estrutura necessária para o gerenciamento 
 
 ### Diagrama Entidade-Relacionamento usando Mermaid
 
-*O diagrama ER será elaborado a partir do modelo conceitual, considerando as chaves primárias, chaves estrangeiras e tabelas associativas necessárias para representar os relacionamentos entre as entidades.*
+O diagrama Entidade-Relacionamento apresenta a estrutura relacional preliminar do sistema, elaborada a partir do modelo conceitual.
+
+Para facilitar a visualização dos relacionamentos, o diagrama apresenta apenas as chaves primárias e estrangeiras das tabelas. Os demais atributos, tipos de dados e restrições são detalhados no dicionário de dados.
+
+```mermaid
+erDiagram
+
+    Pessoa {
+        integer id PK
+        integer contato_id FK, UK
+        integer endereco_id FK, UK
+    }
+
+    Cliente {
+        integer id PK
+        integer pessoa_id FK, UK
+        integer tipo_pessoa_id FK
+    }
+
+    Funcionario {
+        integer id PK
+        integer pessoa_id FK, UK
+        integer funcao_id FK
+        integer localizacao_id FK
+    }
+
+    Usuario {
+        integer id PK
+        integer funcionario_id FK, UK
+    }
+
+    Funcao {
+        integer id PK
+    }
+
+    Contato {
+        integer id PK
+    }
+
+    Endereco {
+        integer id PK
+        integer bairro_id FK
+    }
+
+    Cidade {
+        integer id PK
+    }
+
+    Zona {
+        integer id PK
+        integer cidade_id FK
+    }
+
+    Bairro {
+        integer id PK
+        integer zona_id FK
+    }
+
+    Localizacao {
+        integer id PK
+        integer cidade_id FK
+        integer zona_id FK
+        integer bairro_id FK
+    }
+
+    TipoPessoa {
+        integer id PK
+    }
+
+    StatusObjeto {
+        integer id PK
+    }
+
+    StatusEquipe {
+        integer id PK
+    }
+
+    StatusPgto {
+        integer id PK
+    }
+
+    Objeto {
+        integer id PK
+        integer cliente_id FK
+        integer status_id FK
+        integer local_coleta_id FK
+        integer endereco_coleta_id FK
+        integer local_entrega_id FK
+        integer endereco_entrega_id FK
+        integer pagamento_id FK
+    }
+
+    Veiculo {
+        integer id PK
+        integer tipo_id FK
+        integer status_id FK
+        integer localizacao_id FK
+    }
+
+    TipoVeiculo {
+        integer id PK
+    }
+
+    Coleta {
+        integer id PK
+        integer veiculo_id FK
+        integer motorista_id FK
+        integer ajudante_id FK
+        integer endereco_id FK
+    }
+
+    Transporte {
+        integer id PK
+        integer veiculo_id FK
+        integer motorista_id FK
+        integer ajudante_id FK
+        integer origem_id FK
+        integer destino_id FK
+    }
+
+    Entrega {
+        integer id PK
+        integer veiculo_id FK
+        integer motorista_id FK
+        integer ajudante_id FK
+        integer endereco_id FK
+    }
+
+    ColetaObjeto {
+        integer coleta_id PK, FK
+        integer objeto_id PK, FK
+    }
+
+    TransporteObjeto {
+        integer transporte_id PK, FK
+        integer objeto_id PK, FK
+    }
+
+    EntregaObjeto {
+        integer entrega_id PK, FK
+        integer objeto_id PK, FK
+    }
+
+    Pessoa ||--o| Cliente : possui
+    Pessoa ||--o| Funcionario : possui
+    Funcionario ||--o| Usuario : possui
+
+    Contato ||--o| Pessoa : associado
+    Endereco ||--o| Pessoa : associado
+
+    Funcao ||--o{ Funcionario : classifica
+    Localizacao o|--o{ Funcionario : localiza
+    TipoPessoa ||--o{ Cliente : classifica
+
+    Cidade ||--o{ Zona : possui
+    Zona ||--o{ Bairro : possui
+    Bairro ||--o{ Endereco : possui
+
+    Cidade ||--o{ Localizacao : referencia
+    Zona o|--o{ Localizacao : referencia
+    Bairro o|--o{ Localizacao : referencia
+
+    Cliente ||--o{ Objeto : envia
+    StatusObjeto ||--o{ Objeto : classifica
+    StatusPgto ||--o{ Objeto : pagamento
+
+    Localizacao ||--o{ Objeto : coleta
+    Localizacao ||--o{ Objeto : entrega
+    Endereco o|--o{ Objeto : endereco_coleta
+    Endereco o|--o{ Objeto : endereco_entrega
+
+    TipoVeiculo ||--o{ Veiculo : classifica
+    StatusEquipe ||--o{ Veiculo : disponibilidade
+    Localizacao ||--o{ Veiculo : localiza
+
+    Veiculo ||--o{ Coleta : realiza
+    Funcionario ||--o{ Coleta : motorista
+    Funcionario o|--o{ Coleta : ajudante
+    Endereco ||--o{ Coleta : endereco
+
+    Veiculo ||--o{ Transporte : realiza
+    Funcionario ||--o{ Transporte : motorista
+    Funcionario o|--o{ Transporte : ajudante
+    Cidade ||--o{ Transporte : origem
+    Cidade ||--o{ Transporte : destino
+
+    Veiculo ||--o{ Entrega : realiza
+    Funcionario ||--o{ Entrega : motorista
+    Funcionario o|--o{ Entrega : ajudante
+    Endereco ||--o{ Entrega : endereco
+
+    Coleta ||--|{ ColetaObjeto : possui
+    Objeto ||--o{ ColetaObjeto : participa
+
+    Transporte ||--|{ TransporteObjeto : possui
+    Objeto ||--o{ TransporteObjeto : participa
+
+    Entrega ||--|{ EntregaObjeto : possui
+    Objeto ||--o{ EntregaObjeto : participa
+```
+
+Os relacionamentos de muitos para muitos entre os objetos e as operações logísticas são representados pelas tabelas associativas ColetaObjeto, TransporteObjeto e EntregaObjeto.
+
+Este modelo possui caráter preliminar e representa a estrutura planejada para o sistema completo, não correspondendo integralmente à estrutura implementada no protótipo.
+
 
 ## Dicionário de Dados
 
@@ -271,8 +475,8 @@ O dicionário de dados apresenta a descrição dos dados armazenados nas entidad
 |---|---|---|---|---|
 | id | Identificador da pessoa | INTEGER | — | PK / Auto incremento |
 | nome | Nome completo | VARCHAR | 150 | Not Null |
-| contato_id | Contato associado | INTEGER | — | FK / Not Null |
-| endereco_id | Endereço associado | INTEGER | — | FK / Not Null |
+| contato_id | Contato associado | INTEGER | — | FK / Unique / Not Null |
+| endereco_id | Endereço associado | INTEGER | — | FK / Unique / Not Null |
 
 ### Tabela Cliente
 
@@ -280,7 +484,7 @@ O dicionário de dados apresenta a descrição dos dados armazenados nas entidad
 |---|---|---|---|---|
 | id | Identificador do cliente | INTEGER | — | PK / Auto incremento |
 | pessoa_id | Pessoa vinculada | INTEGER | — | FK / Unique / Not Null |
-| tipo_pessoa | Tipo de pessoa | VARCHAR | 10 | Not Null |
+| tipo_pessoa_id | Tipo de pessoa | INTEGER | — | FK / Not Null |
 | cpf | CPF do cliente | VARCHAR | 14 | Unique / Nullable |
 | cnpj | CNPJ do cliente | VARCHAR | 18 | Unique / Nullable |
 
@@ -426,4 +630,279 @@ O dicionário de dados apresenta a descrição dos dados armazenados nas entidad
 
 ### Tabela TipoPessoa
 
-| Campo | Descrição | Tipo de Dado |
+| Campo | Descrição | Tipo de Dado | Tamanho | Restrições de Domínio |
+|---|---|---|---|---|
+| id | Identificador do tipo de pessoa | INTEGER | — | PK / Auto incremento |
+| descricao | Descrição do tipo de pessoa | VARCHAR | 100 | Not Null |
+
+### Tabela Localizacao
+
+| Campo | Descrição | Tipo de Dado | Tamanho | Restrições de Domínio |
+|---|---|---|---|---|
+| id | Identificador da localização | INTEGER | — | PK / Auto incremento |
+| cidade_id | Cidade associada | INTEGER | — | FK / Not Null |
+| zona_id | Zona associada | INTEGER | — | FK / Nullable |
+| bairro_id | Bairro associado | INTEGER | — | FK / Nullable |
+
+### Tabela Coleta
+
+| Campo | Descrição | Tipo de Dado | Tamanho | Restrições de Domínio |
+|---|---|---|---|---|
+| id | Identificador da operação de coleta | INTEGER | — | PK / Auto incremento |
+| status | Status da operação de coleta | VARCHAR | 50 | Not Null |
+| veiculo_id | Veículo responsável pela coleta | INTEGER | — | FK / Not Null |
+| motorista_id | Motorista responsável pela coleta | INTEGER | — | FK / Not Null |
+| ajudante_id | Ajudante responsável pela coleta | INTEGER | — | FK / Nullable |
+| codigo | Código de identificação da coleta | VARCHAR | 50 | Unique / Not Null |
+| nfe | Nota fiscal associada à operação | VARCHAR | 50 | Nullable |
+| endereco_id | Endereço de coleta | INTEGER | — | FK / Not Null |
+| peso | Peso total dos objetos | DECIMAL | 10,2 | Not Null |
+| volume | Volume total dos objetos | DECIMAL | 10,3 | Not Null |
+| quantidade | Quantidade total de volumes | INTEGER | — | Not Null |
+
+### Tabela Transporte
+
+| Campo | Descrição | Tipo de Dado | Tamanho | Restrições de Domínio |
+|---|---|---|---|---|
+| id | Identificador da operação de transporte | INTEGER | — | PK / Auto incremento |
+| status | Status da operação de transporte | VARCHAR | 50 | Not Null |
+| veiculo_id | Veículo responsável pelo transporte | INTEGER | — | FK / Not Null |
+| motorista_id | Motorista responsável pelo transporte | INTEGER | — | FK / Not Null |
+| ajudante_id | Ajudante responsável pelo transporte | INTEGER | — | FK / Nullable |
+| origem_id | Cidade de origem | INTEGER | — | FK / Not Null |
+| destino_id | Cidade de destino | INTEGER | — | FK / Not Null |
+| codigo | Código de identificação do transporte | VARCHAR | 50 | Unique / Not Null |
+| nfe | Nota fiscal associada à operação | VARCHAR | 50 | Nullable |
+| peso | Peso total dos objetos | DECIMAL | 10,2 | Not Null |
+| volume | Volume total dos objetos | DECIMAL | 10,3 | Not Null |
+| quantidade | Quantidade total de volumes | INTEGER | — | Not Null |
+
+### Tabela Entrega
+
+| Campo | Descrição | Tipo de Dado | Tamanho | Restrições de Domínio |
+|---|---|---|---|---|
+| id | Identificador da operação de entrega | INTEGER | — | PK / Auto incremento |
+| status | Status da operação de entrega | VARCHAR | 50 | Not Null |
+| veiculo_id | Veículo responsável pela entrega | INTEGER | — | FK / Not Null |
+| motorista_id | Motorista responsável pela entrega | INTEGER | — | FK / Not Null |
+| ajudante_id | Ajudante responsável pela entrega | INTEGER | — | FK / Nullable |
+| codigo | Código de identificação da entrega | VARCHAR | 50 | Unique / Not Null |
+| endereco_id | Endereço de entrega | INTEGER | — | FK / Not Null |
+| destinatario | Nome do destinatário | VARCHAR | 150 | Not Null |
+| peso | Peso total dos objetos | DECIMAL | 10,2 | Not Null |
+| volume | Volume total dos objetos | DECIMAL | 10,3 | Not Null |
+| quantidade | Quantidade total de volumes | INTEGER | — | Not Null |
+
+### Tabelas Associativas
+
+As operações de coleta, transporte e entrega podem envolver múltiplos objetos. Para representar os relacionamentos de muitos para muitos previstos no modelo conceitual, são propostas as seguintes tabelas associativas.
+
+#### Tabela ColetaObjeto
+
+| Campo | Descrição | Tipo de Dado | Tamanho | Restrições de Domínio |
+|---|---|---|---|---|
+| coleta_id | Operação de coleta associada | INTEGER | — | PK composta / FK / Not Null |
+| objeto_id | Objeto associado à coleta | INTEGER | — | PK composta / FK / Not Null |
+
+#### Tabela TransporteObjeto
+
+| Campo | Descrição | Tipo de Dado | Tamanho | Restrições de Domínio |
+|---|---|---|---|---|
+| transporte_id | Operação de transporte associada | INTEGER | — | PK composta / FK / Not Null |
+| objeto_id | Objeto associado ao transporte | INTEGER | — | PK composta / FK / Not Null |
+
+#### Tabela EntregaObjeto
+
+| Campo | Descrição | Tipo de Dado | Tamanho | Restrições de Domínio |
+|---|---|---|---|---|
+| entrega_id | Operação de entrega associada | INTEGER | — | PK composta / FK / Not Null |
+| objeto_id | Objeto associado à entrega | INTEGER | — | PK composta / FK / Not Null |
+
+As tabelas associativas utilizam chaves primárias compostas, impedindo que um mesmo objeto seja associado mais de uma vez à mesma operação.
+
+As estruturas apresentadas neste dicionário de dados correspondem ao planejamento geral do sistema e possuem caráter preliminar, estando sujeitas a alterações em futuras implementações.
+
+
+
+## Modelagem do Protótipo — Sprint 04
+
+A modelagem apresentada nesta seção representa a estrutura efetivamente implementada no protótipo da TransRN até a Sprint 04. Diferentemente do modelo conceitual geral do sistema, esta modelagem contempla apenas as entidades necessárias ao gerenciamento de clientes, ao gerenciamento de objetos e ao cálculo de frete.
+
+A implementação foi realizada utilizando o framework Django, com a organização das entidades em duas aplicações denominadas `clientes` e `objetos`.
+
+### Diagrama de Classes do Protótipo
+
+O diagrama de classes apresenta os atributos, os principais métodos e o relacionamento entre as classes Cliente e Objeto implementadas no Django.
+
+```mermaid
+classDiagram
+direction LR
+
+class Cliente {
+    +int id
+    +str tipo_pessoa
+    +str documento
+    +str nome
+    +str email
+    +bool ativo
+    +datetime data_criacao
+    +datetime data_atualizacao
+    +documento_formatado : str
+    +__str__() str
+}
+
+class Objeto {
+    +int id
+    +Decimal peso
+    +Decimal altura
+    +Decimal largura
+    +Decimal comprimento
+    +int quantidade
+    +str rua_coleta
+    +str numero_coleta
+    +str complemento_coleta
+    +str cep_coleta
+    +str cidade_coleta
+    +str bairro_coleta
+    +str rua_entrega
+    +str numero_entrega
+    +str complemento_entrega
+    +str cep_entrega
+    +str cidade_entrega
+    +str bairro_entrega
+    +str destinatario
+    +str telefone_destinatario
+    +Decimal valor_frete
+    +bool ativo
+    +datetime data_criacao
+    +datetime data_atualizacao
+    +calcular_frete() Decimal
+    +save()
+    +__str__() str
+}
+
+Cliente "1" -- "0..*" Objeto : possui
+```
+
+#### Descrição das Classes
+
+| Classe | Descrição |
+|---|---|
+| Cliente | Representa uma pessoa física ou jurídica cadastrada para utilizar os serviços da transportadora, contendo seus dados de identificação e contato. |
+| Objeto | Representa uma postagem associada a um cliente, contendo informações sobre peso, dimensões, quantidade de pacotes, endereços de coleta e entrega, destinatário e valor do frete. |
+
+#### Descrição dos Métodos e Propriedades
+
+| Classe | Método ou Propriedade | Descrição |
+|---|---|---|
+| Cliente | `__str__()` | Retorna o nome do cliente como representação textual da instância. |
+| Cliente | `documento_formatado` | Retorna o CPF ou CNPJ do cliente com a formatação correspondente ao tipo de pessoa. |
+| Objeto | `calcular_frete()` | Calcula o valor do frete considerando o volume tarifado, a densidade tarifária, a rota e a taxa fixa de coleta e entrega. |
+| Objeto | `save()` | Sobrescreve o método de persistência do Django para calcular o valor do frete antes de salvar o objeto. |
+| Objeto | `__str__()` | Retorna uma representação textual contendo o nome do cliente e o identificador do objeto. |
+
+#### Relacionamento entre as Classes
+
+O relacionamento entre Cliente e Objeto possui cardinalidade de um para muitos (1:N). Um cliente pode possuir nenhuma ou várias postagens, enquanto cada objeto deve estar obrigatoriamente associado a um único cliente.
+
+Esse relacionamento é implementado por meio de uma chave estrangeira na classe Objeto, utilizando o comportamento `on_delete=models.PROTECT`, que impede a exclusão física de um cliente enquanto existirem objetos associados a ele.
+
+As duas classes possuem o atributo `ativo`, utilizado para realizar a exclusão lógica dos registros, preservando as informações armazenadas no banco de dados.
+
+### Dicionário de Dados do Protótipo
+
+O dicionário de dados apresentado nesta seção descreve os campos das entidades implementadas até a Sprint 04, considerando os tipos de dados, tamanhos, restrições e validações definidos nos modelos do Django.
+
+#### Tabela clientes_cliente
+
+| Campo | Descrição | Tipo de Dado | Tamanho | Restrições de Domínio |
+|---|---|---|---|---|
+| id | Identificador do cliente | INTEGER | — | PK / Auto incremento |
+| tipo_pessoa | Tipo de pessoa | VARCHAR | 2 | Not Null / PF ou PJ |
+| documento | CPF ou CNPJ do cliente | VARCHAR | 18 | Unique / Not Null / Documento válido |
+| nome | Nome do cliente | VARCHAR | 200 | Not Null |
+| email | E-mail do cliente | VARCHAR | 254 | Not Null / E-mail válido |
+| ativo | Indica se o cadastro está ativo | BOOLEAN | — | Not Null / Default True |
+| data_criacao | Data e hora de criação do registro | DATETIME | — | Not Null / Preenchimento automático |
+| data_atualizacao | Data e hora da última atualização | DATETIME | — | Not Null / Atualização automática |
+
+#### Tabela objetos_objeto
+
+| Campo | Descrição | Tipo de Dado | Tamanho | Restrições de Domínio |
+|---|---|---|---|---|
+| id | Identificador da postagem | INTEGER | — | PK / Auto incremento |
+| cliente_id | Identificador do cliente associado | INTEGER | — | FK / Not Null / PROTECT |
+| peso | Peso unitário do pacote em quilogramas | DECIMAL | 8,2 | Not Null / Mínimo 0,01 |
+| altura | Altura unitária do pacote em centímetros | DECIMAL | 8,2 | Not Null / Mínimo 0,01 |
+| largura | Largura unitária do pacote em centímetros | DECIMAL | 8,2 | Not Null / Mínimo 0,01 |
+| comprimento | Comprimento unitário do pacote em centímetros | DECIMAL | 8,2 | Not Null / Mínimo 0,01 |
+| quantidade | Quantidade de pacotes da postagem | INTEGER | — | Not Null / Mínimo 1 |
+| rua_coleta | Nome da rua de coleta | VARCHAR | 150 | Not Null |
+| numero_coleta | Número do imóvel de coleta | VARCHAR | 20 | Not Null |
+| complemento_coleta | Complemento do endereço de coleta | VARCHAR | 100 | Not Null / Permite vazio |
+| cep_coleta | CEP do endereço de coleta | VARCHAR | 9 | Not Null / Formato válido |
+| cidade_coleta | Cidade de origem da postagem | VARCHAR | 100 | Not Null / Natal, Caico ou Mossoro |
+| bairro_coleta | Bairro do endereço de coleta | VARCHAR | 100 | Not Null |
+| rua_entrega | Nome da rua de entrega | VARCHAR | 150 | Not Null |
+| numero_entrega | Número do imóvel de entrega | VARCHAR | 20 | Not Null |
+| complemento_entrega | Complemento do endereço de entrega | VARCHAR | 100 | Not Null / Permite vazio |
+| cep_entrega | CEP do endereço de entrega | VARCHAR | 9 | Not Null / Formato válido |
+| cidade_entrega | Cidade de destino da postagem | VARCHAR | 100 | Not Null / Natal, Caico ou Mossoro |
+| bairro_entrega | Bairro do endereço de entrega | VARCHAR | 100 | Not Null |
+| destinatario | Nome do destinatário da postagem | VARCHAR | 150 | Not Null |
+| telefone_destinatario | Telefone do destinatário com DDD | VARCHAR | 20 | Not Null / Formato válido |
+| valor_frete | Valor calculado do frete em reais | DECIMAL | 10,2 | Not Null / Default 0,00 / Calculado automaticamente |
+| ativo | Indica se a postagem está ativa | BOOLEAN | — | Not Null / Default True |
+| data_criacao | Data e hora de criação do registro | DATETIME | — | Not Null / Preenchimento automático |
+| data_atualizacao | Data e hora da última atualização | DATETIME | — | Not Null / Atualização automática |
+
+#### Observações sobre o Dicionário de Dados
+
+- Os identificadores das tabelas são gerados automaticamente pelo Django.
+- O campo `documento` armazena o CPF ou CNPJ sem caracteres de formatação, após a validação realizada pelo formulário de cadastro.
+- Os campos `tipo_pessoa` e `documento` não podem ser modificados por meio do formulário de edição de clientes.
+- A restrição de unicidade do documento permanece válida mesmo para clientes excluídos logicamente.
+- Os campos de complemento dos endereços permitem valores vazios, sem utilizar valores nulos no banco de dados.
+- Os valores armazenados nos campos de cidade são Natal, Caico e Mossoro, apresentados na interface como Natal, Caicó e Mossoró.
+- O volume real, o volume tarifado, o peso total e a densidade tarifária são calculados durante o processamento do frete, não sendo armazenados em campos específicos no banco de dados.
+- O campo `valor_frete` armazena o resultado do cálculo realizado pelo sistema.
+- A exclusão lógica é realizada por meio da alteração do campo `ativo` para False, preservando os registros e seus relacionamentos.
+- As validações de CPF, CNPJ, e-mail, CEP, telefone, valores mínimos e opções de seleção são realizadas pela aplicação. Nem todas essas restrições são impostas diretamente pelo banco de dados SQLite.
+- Os valores padrão e o preenchimento automático das datas são definidos nos modelos do Django.
+
+### Simplificações da Modelagem do Protótipo
+
+Durante o desenvolvimento do protótipo, algumas simplificações foram realizadas em relação ao modelo conceitual originalmente proposto, considerando o escopo de desenvolvimento estabelecido para a disciplina de Engenharia de Software.
+
+A tabela a seguir apresenta as principais diferenças entre a modelagem original e a implementação realizada até a Sprint 04.
+
+| Aspecto | Modelagem Original | Implementação do Protótipo |
+|---|---|---|
+| Cadastro de clientes | Separação entre as entidades Pessoa e Cliente | Dados cadastrais centralizados na entidade Cliente |
+| Identificação do cliente | Campos distintos para CPF e CNPJ | Campo único denominado documento, associado ao tipo de pessoa |
+| Tipo de pessoa | Entidade TipoPessoa | Campo com opções predefinidas PF e PJ |
+| Contato | Entidade Contato | E-mail armazenado diretamente na entidade Cliente e telefone do destinatário na entidade Objeto |
+| Endereços | Entidades Endereco, Bairro, Zona, Cidade e Localizacao | Campos de endereço de coleta e entrega armazenados diretamente na entidade Objeto |
+| Cidades atendidas | Entidade Cidade | Opções predefinidas para Natal, Caicó e Mossoró |
+| Volume dos objetos | Atributo específico na entidade Objeto | Calculado durante o processamento do frete |
+| Identificação das postagens | Identificador do tipo string | Identificador inteiro gerado automaticamente pelo Django |
+| Status das postagens | Entidade StatusObjeto | Controle de registros ativos e inativos, sem gerenciamento de status logístico |
+| Pagamentos | Entidade StatusPgto | Não implementado |
+| Rastreamento | Atributo de rastreamento na entidade Objeto | Não implementado |
+| Funcionários e usuários | Entidades Funcionario, Funcao e Usuario | Não implementado |
+| Gerenciamento de veículos | Entidades Veiculo, TipoVeiculo e StatusEquipe | Não implementado |
+| Operações logísticas | Entidades Coleta, Transporte e Entrega | Não implementado |
+
+Além das simplificações apresentadas, foram adotadas algumas regras específicas para o funcionamento do protótipo:
+
+- Exclusão lógica de clientes e objetos, preservando os registros no banco de dados.
+- Manutenção da associação entre clientes e objetos, mesmo após a exclusão lógica do cliente.
+- Impedimento do cadastro de novas postagens para clientes inativos.
+- Impedimento da edição de postagens associadas a clientes inativos, mantendo a possibilidade de consulta e exclusão dessas postagens.
+- Preservação da unicidade do CPF ou CNPJ, independentemente da situação cadastral do cliente.
+- Impedimento da alteração do tipo de pessoa e do documento de identificação após o cadastro do cliente.
+- Cálculo automático do valor do frete durante o cadastro e a edição das postagens.
+
+As entidades e funcionalidades não implementadas permanecem previstas na modelagem geral do sistema, podendo ser consideradas em incrementos futuros.
+
+Dessa forma, o modelo conceitual original representa a visão geral do sistema proposto, enquanto a modelagem do protótipo representa o incremento efetivamente desenvolvido até a Sprint 04.
